@@ -78,7 +78,7 @@ install_build_deps_no_downgrades() {
 
     (
         set -euo pipefail
-        local tmpdir deb_pkg sim_out
+        local tmpdir deb_pkg build_deps_package sim_out
         tmpdir="$(mktemp -d)"
         trap 'rm -rf "${tmpdir}"' EXIT
 
@@ -89,6 +89,12 @@ install_build_deps_no_downgrades() {
         if [[ -z "${deb_pkg}" ]]; then
             echo "ERROR: mk-build-deps did not produce a *build-deps*.deb in ${tmpdir}" >&2
             exit 1
+        fi
+
+        build_deps_package="$(dpkg-deb -f "${deb_pkg}" Package)"
+        if dpkg-query -W -f='${db:Status-Status}' "${build_deps_package}" 2>/dev/null | grep -qx installed; then
+            echo "Removing stale generated package: ${build_deps_package}"
+            sudo apt-get remove -y "${build_deps_package}"
         fi
 
         # Simulate the install first; refuse to proceed if APT would downgrade anything.
