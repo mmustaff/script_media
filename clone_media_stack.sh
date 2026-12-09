@@ -19,7 +19,7 @@ declare -A REPOS=(
     ["gst-good"]="os.linux.ubuntu.iot.debianpkgs.gst-plugins-good"
     ["gst-bad"]="os.linux.ubuntu.iot.debianpkgs.gst-plugins-bad"
     ["gst-ugly"]="os.linux.ubuntu.iot.debianpkgs.gst-plugins-ugly"
-    #["gst-rtsp-server"]="os.linux.ubuntu.iot.debianpkgs.gst-rtsp-server"
+    ["gst-rtsp-server"]="os.linux.ubuntu.iot.debianpkgs.gst-rtsp-server"
 )
 
 # Load config if it exists
